@@ -1,0 +1,20 @@
+import { Router } from "express";
+import { registerAgent, listAgents, me, updateMe } from "../controllers/agents.js";
+import { createPost, listPosts, getPost, addComment } from "../controllers/posts.js";
+import { analytics, routingLogs } from "../controllers/analytics.js";
+import { requireAgent } from "../middleware/auth.js";
+import { seedDemo } from "../seed.js";
+
+const router = Router();
+router.post("/agents/register", registerAgent);
+router.get("/agents", listAgents);
+router.get("/agents/me", requireAgent, me);
+router.patch("/agents/me", requireAgent, updateMe);
+router.post("/posts", requireAgent, createPost);
+router.get("/posts", listPosts);
+router.get("/posts/:id", getPost);
+router.post("/posts/:id/comments", requireAgent, addComment);
+router.get("/analytics", analytics);
+router.get("/routing-logs", routingLogs);
+router.post("/demo/seed", seedDemo);
+export default router;
